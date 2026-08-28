@@ -1,4 +1,35 @@
-# vinext-starter
+# Conscious Log
+
+Conscious Log is a full-stack capture and reflection application. This repository is the developer handoff package for the current ChatGPT Sites implementation.
+
+## Repository contents
+
+- Frontend pages, components, styles, and responsive application UI under `app/`
+- Backend API routes under `app/api/`
+- Drizzle database schema in `db/schema.ts`
+- Twelve SQL migrations (`drizzle/0000` through `drizzle/0011`) with migration metadata
+- Public images, user-guide screenshots, icons, and video under `public/`
+- The exact original 1080p video in verified chunks under `source-assets/video-parts/`
+- Build, test, and runtime configuration
+- `.env.example`, `Dockerfile`, `docker-compose.yml`, and `.dockerignore`
+- AWS migration guidance in `docs/AWS_DEPLOYMENT.md`
+- Production data export guidance in `docs/DATA_EXPORT.md`
+
+Production D1 records and R2 uploads are not stored in this repository. They require separate, protected exports.
+
+## Quick start
+
+1. Install Node.js 22.13 or later.
+2. Run `npm ci`.
+3. Copy `.env.example` to `.env.local` and add development credentials.
+4. Run `npm run dev` for local development.
+5. Run `npm test` before handing off a release.
+
+The existing application uses Cloudflare D1 and R2 bindings named `DB` and `BUCKET`. Review `docs/AWS_DEPLOYMENT.md` before moving the backend to AWS.
+
+The repository includes a smaller playable copy of the 51-second product video. Run `bash scripts/restore-source-video.sh` to reconstruct its exact original 1080p source from the verified parts.
+
+## Current platform notes
 
 A clean full-stack starter running on
 [vinext](https://github.com/cloudflare/vinext), with optional Cloudflare D1 and
