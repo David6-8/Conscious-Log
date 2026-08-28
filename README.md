@@ -8,8 +8,7 @@ Conscious Log is a full-stack capture and reflection application. This repositor
 - Backend API routes under `app/api/`
 - Drizzle database schema in `db/schema.ts`
 - Twelve SQL migrations (`drizzle/0000` through `drizzle/0011`) with migration metadata
-- Public images, user-guide screenshots, icons, and video under `public/`
-- The exact original 1080p video in verified chunks under `source-assets/video-parts/`
+- Public images, user-guide screenshots, icons, and the shared product-video link under `public/`
 - Build, test, and runtime configuration
 - `.env.example`, `Dockerfile`, `docker-compose.yml`, and `.dockerignore`
 - AWS migration guidance in `docs/AWS_DEPLOYMENT.md`
@@ -27,7 +26,7 @@ Production D1 records and R2 uploads are not stored in this repository. They req
 
 The existing application uses Cloudflare D1 and R2 bindings named `DB` and `BUCKET`. Review `docs/AWS_DEPLOYMENT.md` before moving the backend to AWS.
 
-The repository includes a smaller playable copy of the 51-second product video. Run `bash scripts/restore-source-video.sh` to reconstruct its exact original 1080p source from the verified parts.
+The product video is maintained in Google Drive so its original quality is preserved. See `VIDEO_ASSET.md` or open `public/Clutter_to_Action.mp4.url`.
 
 ## Current platform notes
 
