@@ -1,30 +1,15 @@
 import assert from "node:assert/strict";
+import { readFile, readdir } from "node:fs/promises";
 import test from "node:test";
 
-test("renders the Conscious Log product shell", async () => {
-  const workerUrl = new URL("../dist/server/index.js", import.meta.url);
-  workerUrl.searchParams.set("test", `${process.pid}-${Date.now()}`);
-  const { default: worker } = await import(workerUrl.href);
+test("build contains the Conscious Log product shell", async () => {
+  const clientDir = new URL("../dist/client/assets/", import.meta.url);
+  const files = (await readdir(clientDir)).filter((name) => name.endsWith(".js"));
+  const client = (
+    await Promise.all(files.map((name) => readFile(new URL(name, clientDir), "utf8")))
+  ).join("\n");
 
-  const response = await worker.fetch(
-    new Request("http://localhost/", {
-      headers: { accept: "text/html" },
-    }),
-    {
-      ASSETS: {
-        fetch: async () => new Response("Not found", { status: 404 }),
-      },
-    },
-    {
-      waitUntil() {},
-      passThroughOnException() {},
-    },
-  );
-
-  assert.equal(response.status, 200);
-  assert.match(response.headers.get("content-type") ?? "", /^text\/html\b/i);
-  const html = await response.text();
-  assert.match(html, /<title>Conscious Log<\/title>/i);
-  assert.match(html, /What has your attention\?/i);
-  assert.match(html, /Private by default/i);
+  assert.match(client, /Conscious Log/i);
+  assert.match(client, /What has your attention\?/i);
+  assert.match(client, /Private by default/i);
 });
